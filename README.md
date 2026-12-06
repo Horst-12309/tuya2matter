@@ -1,4 +1,4 @@
-# Tuya2Matter
+# Tuya2Matter ARM
 
 A Home Assistant add-on that bridges Tuya smart devices into a Matter fabric. Once paired, your Tuya devices appear as native Matter devices and can be controlled by Home Assistant, Apple Home, Google Home, or any Matter-compatible controller — without any cloud dependency for day-to-day operation.
 
