@@ -54,7 +54,7 @@ You can create Matter switch devices that are not backed by a physical Tuya devi
 1. In Home Assistant go to **Settings → Add-ons → Add-on Store**.
 2. Click **⋮ → Repositories** and add:
    ```
-   https://github.com/duongvanba/tuya2matter
+   https://github.com/Horst-12309/tuya2matter
    ```
 3. The **Tuya2Matter** add-on will appear in the store. Click **Install**.
 
