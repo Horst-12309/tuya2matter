@@ -106,13 +106,16 @@ export class TuyaLocal {
         return from(ports).pipe(
             mergeMap(port => new Observable<{ msg: Buffer, rinfo: dgram.RemoteInfo }>(o => {
                 const listener = dgram.createSocket({ type: 'udp4', reuseAddr: true })
+                listener.on('error', (err) => {
+                    console.warn(`[TuyaLocal] Port ${port} already in use, skipping UDP listener:`, err.message)
+                })
                 listener.on('message', (msg, rinfo) => o.next({
                     rinfo,
                     msg
                 }))
                 listener.bind(port)
                 return () => {
-                    listener.close()
+                    try { listener.close() } catch (e) { }
                 }
             })),
             map(({ msg, rinfo }) => {
