@@ -1,4 +1,4 @@
 # https://developers.home-assistant.io/docs/add-ons/repository#repository-configuration
 name: Tuya2Matter Add-ons
 url: 'hhttps://github.com/horst-12309/tuya2matter'
-maintainer: Mike mueler.lutz@gmail.com
+maintainer: Lutz mueler.lutz@gmail.com
