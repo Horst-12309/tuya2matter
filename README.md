@@ -87,13 +87,13 @@ After saving the configuration and starting the add-on, open the **Log** tab. Th
 
 Once devices are discovered the add-on prints a **Matter QR code** and a URL you can open to view it as an image. Use your Matter controller to add a new device and scan this code.
 
-The Matter bridge uses the following static commissioning parameters:
+The Matter bridge uses the following commissioning parameters:
 
 | Parameter | Value |
 |---|---|
 | Passcode | `20202021` |
 | Discriminator | `3840` |
-| Port | `12356` |
+| Port | Automatically assigned by the operating system by default; set `MATTER_PORT` to use a fixed port |
 | Vendor ID | `65521` |
 
 Matter state is persisted to `/data/matter/`.
@@ -186,6 +186,7 @@ The `tuya2matter/Dockerfile` and `tuya2matter/config.yaml` define the HA add-on.
 |---|---|---|
 | `USER_CODE` | — | Tuya account user code (required) |
 | `PORT` | `13879` | HTTP API port |
+| `MATTER_PORT` | `0` (automatic) | Matter UDP port; set to a value from `1` to `65535` to use a fixed port |
 | `TUYA2MQTT_DEBUG` | `all` | Debug verbosity: `all`, device ID list, or empty |
 | `VITURAL_SWITCHES` | — | Comma-separated virtual switch names |
 
