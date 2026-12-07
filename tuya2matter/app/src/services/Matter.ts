@@ -26,7 +26,10 @@ export class MatterService {
         const passcode = 20202021
         const discriminator = 3840
         const vendorId = 65521
-        const port = 12356
+        const port = Number(process.env.MATTER_PORT ?? 0)
+        if (!Number.isInteger(port) || port < 0 || port > 65535) {
+            throw new Error(`Invalid MATTER_PORT: ${process.env.MATTER_PORT}`)
+        }
         const serialNumber = `matterjs-${id}`
 
         const server = await ServerNode.create({
