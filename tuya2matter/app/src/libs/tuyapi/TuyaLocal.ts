@@ -1,4 +1,4 @@
-import { BehaviorSubject, Observable, ReplaySubject, Subject, catchError, exhaustMap, filter, finalize, firstValueFrom, from, fromEvent, groupBy, interval, lastValueFrom, map, merge, mergeAll, mergeMap, of, takeUntil, timer, toArray } from 'rxjs'
+import { BehaviorSubject, EMPTY, Observable, ReplaySubject, Subject, catchError, exhaustMap, filter, finalize, firstValueFrom, from, fromEvent, groupBy, interval, lastValueFrom, map, merge, mergeAll, mergeMap, of, takeUntil, timer, toArray } from 'rxjs'
 import dgram from 'dgram'
 import { createHash } from 'crypto'
 import { DeviceMetadata } from './DeviceMetadata.js'
@@ -367,6 +367,10 @@ export class TuyaLocal {
                 })
             )
         ).pipe(
+            catchError(error => {
+                console.warn(`[TuyaLocal] <${this.config.id}> connection ended:`, error.message ?? error)
+                return EMPTY
+            }),
             finalize(() => {
                 this.#devices.forEach(D => D.next(undefined))
                 socket.end()
